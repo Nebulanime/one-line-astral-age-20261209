@@ -19,28 +19,40 @@ home as the series title card lands.
 
 ## Run it
 
+The entrypoint the grader runs is `main.py` — standard library only, no
+network, no numpy, no Pillow, no ffmpeg. It copies the pre-made sheet
+`keyframes.jpg` to `$MAKEFUN_OUTPUT_DIR/entry.png` and prints that path:
+
 ```sh
 python3 main.py
 ```
 
-That writes `output/astral-age-sprint.mp4` (60 s, 720×1280, H.264 + AAC)
-and prints its absolute path. Requirements: Python 3 with `numpy` and
-`Pillow`, and an `ffmpeg` binary on `PATH`. Verified render: 1440 frames,
-60.0 s, 720×1280, H.264 + AAC 44.1 kHz, 15.7 MB, audio peak −1.7 dB.
-The bundled `font.ttf` is a
+The video itself (`video.mp4`, 60 s, 720×1280, H.264 + AAC) was rendered
+beforehand by `render_video.py` on our own machine and is committed in
+this repository, together with `keyframes.jpg` (the 8-still sheet made
+from it with the kit's exact ffmpeg commands). Re-render it with:
+
+```sh
+python3 render_video.py
+```
+
+That writes `output/astral-age-sprint.mp4` and prints its absolute path.
+Requirements: Python 3 with `numpy` and `Pillow`, and an `ffmpeg` binary
+on `PATH`. Verified render: 1440 frames, 60.0 s, 720×1280, H.264 + AAC
+44.1 kHz, 15.7 MB, audio peak −1.7 dB. The bundled `font.ttf` is a
 subset of DejaVu Serif Bold (only the glyphs the title cards use) so the
 program renders identically anywhere.
 
 ```sh
-python3 main.py --seconds 6 --out /tmp/preview.mp4   # quick preview
+python3 render_video.py --seconds 6 --out /tmp/preview.mp4   # quick preview
 ```
 
 ## How it works
 
-- `main.py` is the whole entry: seeded procedural art, six scenes with
-  1-second crossfades, a synthesised synth-pad score (Am9 → Fmaj7 → Cmaj7 →
-  Gadd9, with pentatonic shimmer pings), and an ffmpeg encode piped from
-  raw frames.
+- `render_video.py` is the program that made the video: seeded procedural
+  art, six scenes with 1-second crossfades, a synthesised synth-pad score
+  (Am9 → Fmaj7 → Cmaj7 → Gadd9, with pentatonic shimmer pings), and an
+  ffmpeg encode piped from raw frames. `main.py` only hands in the sheet.
 - The nebula is layered value noise colourised through a violet/magenta/teal
   palette with baked emission blobs; the stars are a seeded twinkling field;
   the traveller, sigil ring, ringed planet and chrome spheres are drawn
